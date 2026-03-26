@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexChain — Enterprise Platform Blueprint</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #06060a;
+      --bg-surface: #0c0c14;
+      --bg-card: rgba(255,255,255,0.025);
+      --border: rgba(255,255,255,0.06);
+      --border-accent: rgba(201,168,76,0.25);
+      --gold: #c9a84c;
+      --gold-light: #e8d48b;
+      --gold-glow: rgba(201,168,76,0.15);
+      --blue: #6366f1;
+      --blue-light: #818cf8;
+      --green: #10b981;
+      --green-light: #34d399;
+      --red: #ef4444;
+      --text-primary: #f1f1f4;
+      --text-secondary: rgba(241,241,244,0.6);
+      --text-muted: rgba(241,241,244,0.35);
+      --radius: 24px;
+      --radius-sm: 16px;
+      --radius-xs: 10px;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ─── TYPOGRAPHY ─────────────────────────────── */
+    .font-display { font-family: 'Space Grotesk', sans-serif; }
+    .text-gold { color: var(--gold); }
+    .text-blue { color: var(--blue-light); }
+    .text-green { color: var(--green-light); }
+    .text-muted { color: var(--text-muted); }
+    .text-secondary { color: var(--text-secondary); }
+
+    /* ─── LAYOUT ─────────────────────────────────── */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    .section {
+      padding: 80px 0;
+      border-bottom: 1px solid var(--border);
+      opacity: 0;
+      transform: translateY(40px);
+      animation: fadeUp 0.8s ease forwards;
+    }
+    .section:nth-child(2) { animation-delay: 0.1s; }
+    .section:nth-child(3) { animation-delay: 0.2s; }
+    .section:nth-child(4) { animation-delay: 0.3s; }
+    .section:nth-child(5) { animation-delay: 0.4s; }
+    .section:nth-child(6) { animation-delay: 0.5s; }
+    .section:nth-child(7) { animation-delay: 0.6s; }
+    .section:nth-child(8) { animation-delay: 0.7s; }
+    .section:last-child { border-bottom: none; }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── HERO ────────────────────────────────────── */
+    .hero {
+      position: relative;
+      padding: 120px 0 100px;
+      text-align: center;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -200px; left: 50%;
+      transform: translateX(-50%);
+      width: 800px; height: 800px;
+      background: radial-gradient(circle, var(--gold-glow) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 20px;
+      background: var(--gold-glow);
+      border: 1px solid var(--border-accent);
+      border-radius: 100px;
+      font-size: 10px; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.2em;
+      color: var(--gold);
+      margin-bottom: 32px;
+      position: relative; z-index: 1;
+    }
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(36px, 6vw, 72px);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      position: relative; z-index: 1;
+    }
+    .hero h1 .gold-text {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      font-size: 17px;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 24px auto 0;
+      font-weight: 400;
+      position: relative; z-index: 1;
+    }
+    .hero-meta {
+      display: flex; justify-content: center; gap: 40px;
+      margin-top: 48px;
+      position: relative; z-index: 1;
+    }
+    .hero-meta-item {
+      text-align: center;
+    }
+    .hero-meta-item .num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 28px; font-weight: 700; color: var(--gold);
+    }
+    .hero-meta-item .label {
+      font-size: 10px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.15em; color: var(--text-muted); margin-top: 4px;
+    }
+
+    /* ─── SECTION HEADERS ────────────────────────── */
+    .section-eyebrow {
+      font-size: 10px; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.25em; color: var(--gold); margin-bottom: 12px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .section-eyebrow::before {
+      content: ''; width: 24px; height: 1px; background: var(--gold);
+    }
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 700; letter-spacing: -0.02em;
+      line-height: 1.15; margin-bottom: 16px;
+    }
+    .section-desc {
+      font-size: 15px; color: var(--text-secondary);
+      max-width: 650px; margin-bottom: 48px;
+    }
+
+    /* ─── GLASS CARD ─────────────────────────────── */
+    .glass-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px;
+      backdrop-filter: blur(20px);
+      transition: border-color 0.4s ease, transform 0.4s ease, box-shadow 0.4s ease;
+    }
+    .glass-card:hover {
+      border-color: rgba(255,255,255,0.1);
+      transform: translateY(-4px);
+      box-shadow: 0 24px 80px rgba(0,0,0,0.4);
+    }
+    .glass-card.gold-border:hover {
+      border-color: var(--border-accent);
+      box-shadow: 0 24px 80px rgba(201,168,76,0.08);
+    }
+
+    /* ─── WORKFLOW STEPS ─────────────────────────── */
+    .workflow-grid {
+      display: grid; gap: 2px;
+      position: relative;
+    }
+    .workflow-step {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 24px;
+      padding: 32px 0;
+      position: relative;
+    }
+    .workflow-step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 31px; top: 96px; bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--gold) 0%, transparent 100%);
+    }
+    .step-number {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 20px; font-weight: 700;
+      border: 2px solid var(--border-accent);
+      color: var(--gold);
+      background: rgba(201,168,76,0.05);
+      flex-shrink: 0;
+      position: relative; z-index: 1;
+    }
+    .step-content h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 20px; font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .step-content p {
+      font-size: 14px; color: var(--text-secondary); line-height: 1.8;
+    }
+    .step-tag {
+      display: inline-block;
+      padding: 3px 12px;
+      background: var(--gold-glow);
+      border: 1px solid var(--border-accent);
+      border-radius: 100px;
+      font-size: 9px; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.2em;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+    .step-tag.blue { background: rgba(99,102,241,0.1); border-color: rgba(99,102,241,0.25); color: var(--blue-light); }
+    .step-tag.green { background: rgba(16,185,129,0.1); border-color: rgba(16,185,129,0.25); color: var(--green-light); }
+
+    /* ─── FEATURES GRID ──────────────────────────── */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
+    }
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 32px;
+      transition: all 0.4s ease;
+    }
+    .feature-card:hover {
+      border-color: rgba(255,255,255,0.1);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+    .feature-icon {
+      width: 48px; height: 48px;
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+      margin-bottom: 20px;
+    }
+    .feature-icon.gold { background: var(--gold-glow); border: 1px solid var(--border-accent); }
+    .feature-icon.blue { background: rgba(99,102,241,0.1); border: 1px solid rgba(99,102,241,0.2); }
+    .feature-icon.green { background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.2); }
+    .feature-icon.red { background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.2); }
+    .feature-card h4 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 17px; font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .feature-card p {
+      font-size: 13px; color: var(--text-secondary); line-height: 1.75;
+    }
+    .feature-bullets {
+      list-style: none; margin-top: 14px;
+    }
+    .feature-bullets li {
+      font-size: 12px; color: var(--text-muted);
+      padding: 4px 0; padding-left: 18px;
+      position: relative;
+    }
+    .feature-bullets li::before {
+      content: '→'; position: absolute; left: 0;
+      color: var(--gold); font-weight: 700;
+    }
+
+    /* ─── INFRA TABLE ────────────────────────────── */
+    .infra-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 8px;
+    }
+    .infra-table th {
+      font-size: 9px; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.2em; color: var(--text-muted);
+      text-align: left; padding: 12px 20px;
+    }
+    .infra-table td {
+      padding: 20px;
+      background: var(--bg-card);
+      font-size: 14px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .infra-table td:first-child {
+      border-left: 1px solid var(--border);
+      border-radius: var(--radius-xs) 0 0 var(--radius-xs);
+    }
+    .infra-table td:last-child {
+      border-right: 1px solid var(--border);
+      border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+    }
+    .infra-icon { font-size: 20px; margin-right: 10px; }
+    .infra-name { font-weight: 700; }
+    .infra-provider { color: var(--text-muted); font-size: 12px; }
+    .infra-cost {
+      display: inline-block;
+      padding: 4px 12px;
+      background: var(--gold-glow);
+      border: 1px solid var(--border-accent);
+      border-radius: 100px;
+      font-size: 11px; font-weight: 700;
+      color: var(--gold);
+    }
+    .infra-status {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11px; font-weight: 700;
+    }
+    .infra-status.live { color: var(--green-light); }
+    .infra-status.live::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+    }
+
+    /* ─── ROADMAP ────────────────────────────────── */
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .roadmap-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 28px;
+      transition: all 0.4s ease;
+    }
+    .roadmap-card:hover {
+      border-color: rgba(99,102,241,0.3);
+      transform: translateY(-3px);
+    }
+    .roadmap-label {
+      font-size: 9px; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.2em;
+      padding: 3px 10px;
+      border-radius: 100px;
+      display: inline-block;
+      margin-bottom: 14px;
+    }
+    .roadmap-label.v2 { color: var(--blue-light); background: rgba(99,102,241,0.1); border: 1px solid rgba(99,102,241,0.2); }
+    .roadmap-card h4 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16px; font-weight: 600; margin-bottom: 8px;
+    }
+    .roadmap-card p { font-size: 13px; color: var(--text-secondary); }
+
+    /* ─── DOWNLOAD BTN ───────────────────────────── */
+    .download-bar {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: rgba(6,6,10,0.85);
+      backdrop-filter: blur(24px);
+      border-top: 1px solid var(--border);
+      padding: 16px 32px;
+      display: flex; align-items: center; justify-content: center;
+      gap: 16px;
+      z-index: 100;
+    }
+    .download-bar p {
+      font-size: 13px; color: var(--text-secondary);
+    }
+    .btn-download {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 28px;
+      background: linear-gradient(135deg, var(--gold), #b8952f);
+      border: none; border-radius: 100px;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.15em;
+      color: #0a0a0a;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 32px rgba(201,168,76,0.3);
+    }
+    .btn-download:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(201,168,76,0.4);
+    }
+
+    /* ─── FOOTER ──────────────────────────────────── */
+    .footer {
+      text-align: center;
+      padding: 80px 0 120px;
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+    .footer-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 24px; font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    /* ─── PRINT STYLES ───────────────────────────── */
+    @media print {
+      body { background: #fff; color: #111; }
+      .download-bar { display: none !important; }
+      .glass-card, .feature-card, .roadmap-card {
+        background: #f9f9f9; border-color: #ddd;
+        break-inside: avoid;
+      }
+      .hero::before { display: none; }
+      .section { opacity: 1; transform: none; animation: none; }
+      .text-gold, .gold-text, .hero-meta-item .num, .step-number {
+        color: #8B6914 !important;
+        -webkit-text-fill-color: #8B6914 !important;
+      }
+      .text-secondary, .text-muted, .feature-card p, .step-content p {
+        color: #555 !important;
+      }
+      .infra-table td { background: #f5f5f5; }
+    }
+
+    @media (max-width: 768px) {
+      .container { padding: 0 20px; }
+      .hero { padding: 80px 0 60px; }
+      .section { padding: 50px 0; }
+      .features-grid { grid-template-columns: 1fr; }
+      .hero-meta { gap: 24px; flex-wrap: wrap; }
+      .infra-table { font-size: 12px; }
+      .infra-table td, .infra-table th { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════ HERO ═══════════════ -->
+  <section class="hero section" style="border-bottom: 1px solid var(--border);">
+    <div class="container">
+      <div class="hero-badge">✦ Confidential Technical Blueprint</div>
+      <h1>
+        <span class="gold-text">NexChain</span><br />
+        Enterprise Platform Blueprint
+      </h1>
+      <p class="hero-sub">
+        A comprehensive, end-to-end technical overview of the NexChain Automated MLM Platform — covering architecture, features, infrastructure, and the path to production.
+      </p>
+      <div class="hero-meta">
+        <div class="hero-meta-item">
+          <div class="num">10</div>
+          <div class="label">Commission Levels</div>
+        </div>
+        <div class="hero-meta-item">
+          <div class="num">6</div>
+          <div class="label">Email Templates</div>
+        </div>
+        <div class="hero-meta-item">
+          <div class="num">18</div>
+          <div class="label">Database Migrations</div>
+        </div>
+        <div class="hero-meta-item">
+          <div class="num">PKR</div>
+          <div class="label">Native Currency</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ WORKFLOW ═══════════════ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-eyebrow">The Core Workflow</div>
+      <h2 class="section-title">End-to-End Process Flow</h2>
+      <p class="section-desc">
+        From user registration to cash-in-hand — every step is automated, secured, and verified. Here is the complete journey of a NexChain member.
+      </p>
+
+      <div class="workflow-grid">
+
+        <div class="workflow-step">
+          <div class="step-number">01</div>
+          <div class="step-content">
+            <div class="step-tag">Onboarding</div>
+            <h3>User Registration & Profile Setup</h3>
+            <p>New member signs up via the premium landing page. A unique 8-character alphanumeric referral code is auto-generated. If a referral code was used during signup, the system links the user to their referrer and builds the full ancestor tree (up to 10 levels deep) automatically via database triggers.</p>
+          </div>
+        </div>
+
+        <div class="workflow-step">
+          <div class="step-number">02</div>
+          <div class="step-content">
+            <div class="step-tag">Growth</div>
+            <h3>Referral Link Sharing & Network Expansion</h3>
+            <p>Member copies their unique referral link from the dashboard and shares it via WhatsApp, social media, or direct messaging. Every signup through this link is permanently attached to the member's downline — building a self-expanding income tree that grows passively.</p>
+          </div>
+        </div>
+
+        <div class="workflow-step">
+          <div class="step-number">03</div>
+          <div class="step-content">
+            <div class="step-tag blue">Transaction</div>
+            <h3>Product Discovery & Secure Checkout</h3>
+            <p>Any member in the network browses the premium product catalog, selects a product, and enters their shipping information. The system initiates a secure Paymob Pakistan checkout session — generating an auth token, registering the order, and launching the payment iframe. The entire flow uses military-grade HMAC-SHA512 verification.</p>
+          </div>
+        </div>
+
+        <div class="workflow-step">
+          <div class="step-number">04</div>
+          <div class="step-content">
+            <div class="step-tag blue">Automation</div>
+            <h3>Commission Engine Fires Automatically</h3>
+            <p>When Paymob confirms the payment via webhook, the system: (1) marks the order as completed, (2) triggers the <code>distribute_commissions</code> function, which walks up the buyer's ancestor tree and credits 1% to every referrer up to 10 levels deep. All wallet updates happen atomically inside a single database transaction — guaranteeing zero data loss.</p>
+          </div>
+        </div>
+
+        <div class="workflow-step">
+          <div class="step-number">05</div>
+          <div class="step-content">
+            <div class="step-tag blue">Notification</div>
+            <h3>Real-Time Email Alerts Dispatched</h3>
+            <p>Every ancestor in the chain receives a professional, branded email via Resend confirming their commission amount, the buyer's name, the product purchased, and their updated wallet balance. The buyer also receives an order confirmation email with full shipping details.</p>
+          </div>
+        </div>
+
+        <div class="workflow-step">
+          <div class="step-number">06</div>
+          <div class="step-content">
+            <div class="step-tag green">Payout</div>
+            <h3>Withdrawal Request & Admin Approval</h3>
+            <p>When a member's wallet reaches the minimum threshold (Rs. 500), they can request a withdrawal via Bank Transfer, Easypaisa, or JazzCash. The request enters an Admin review queue. Upon approval, the member receives a notification email confirming the payout. Rejected requests restore the balance with a reason attached.</p>
+          </div>
+        </div>
+
+        <div class="workflow-step">
+          <div class="step-number">07</div>
+          <div class="step-content">
+            <div class="step-tag green">Success</div>
+            <h3>Cash in Hand — Lifecycle Complete</h3>
+            <p>The member receives real money in their bank account or mobile wallet. The cycle repeats infinitely — every new purchase anywhere in their 10-level tree generates fresh commissions. True passive income, fully automated.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ FEATURES ═══════════════ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-eyebrow">Platform Capabilities</div>
+      <h2 class="section-title">Complete Feature Breakdown</h2>
+      <p class="section-desc">
+        Every module built into NexChain, designed with premium UI, enterprise-grade security, and zero-config automation.
+      </p>
+
+      <div class="features-grid">
+
+        <!-- Feature 1 -->
+        <div class="feature-card">
+          <div class="feature-icon gold">⚡</div>
+          <h4>10-Level Commission Engine</h4>
+          <p>Recursive, real-time commission distribution across the entire ancestor tree. Every purchase triggers instant wallet credits for up to 10 levels of referrers.</p>
+          <ul class="feature-bullets">
+            <li>Atomic multi-wallet updates in a single DB transaction</li>
+            <li>Configurable rates per level (currently 1% each)</li>
+            <li>Zero manual intervention required</li>
+            <li>Double-processing protection built-in</li>
+          </ul>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="feature-card">
+          <div class="feature-icon gold">🌳</div>
+          <h4>Network Tree Visualization</h4>
+          <p>Full visual hierarchy of the member's downline network. Two powerful views for complete organizational insight.</p>
+          <ul class="feature-bullets">
+            <li>Interactive Tree View with collapsible nodes</li>
+            <li>Searchable List View for quick member lookup</li>
+            <li>Level depth indicators (dots) for each member</li>
+            <li>Network growth chart with historical trends</li>
+            <li>Direct referral vs. deep network segmentation</li>
+          </ul>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="feature-card">
+          <div class="feature-icon blue">💳</div>
+          <h4>Paymob Pakistan Integration</h4>
+          <p>Full-stack payment processing with Paymob's official Pakistan gateway. Secure, compliant, and production-ready.</p>
+          <ul class="feature-bullets">
+            <li>3-step auth flow: Token → Order → Payment Key</li>
+            <li>HMAC-SHA512 webhook signature verification</li>
+            <li>Embedded iframe for card payments</li>
+            <li>Automatic order status sync via callbacks</li>
+          </ul>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="feature-card">
+          <div class="feature-icon gold">📊</div>
+          <h4>Premium Member Dashboard</h4>
+          <p>A glassmorphism-styled command center showing every metric that matters to a network builder.</p>
+          <ul class="feature-bullets">
+            <li>Real-time wallet balance with verified status</li>
+            <li>Earnings charts with daily/monthly trends</li>
+            <li>Earnings breakdown by network level</li>
+            <li>Recent earnings feed with buyer details</li>
+            <li>Featured products carousel</li>
+            <li>Quick action shortcuts for sharing & withdrawals</li>
+          </ul>
+        </div>
+
+        <!-- Feature 5 -->
+        <div class="feature-card">
+          <div class="feature-icon green">💰</div>
+          <h4>Multi-Gateway Withdrawals</h4>
+          <p>Flexible payout system supporting the most popular Pakistani financial services with full lifecycle tracking.</p>
+          <ul class="feature-bullets">
+            <li>Bank Transfer, Easypaisa, JazzCash supported</li>
+            <li>Minimum withdrawal threshold (Rs. 500)</li>
+            <li>Visual progress bar for balance targets</li>
+            <li>Complete withdrawal history with status tracking</li>
+            <li>Optimistic UI updates for instant feedback</li>
+          </ul>
+        </div>
+
+        <!-- Feature 6 -->
+        <div class="feature-card">
+          <div class="feature-icon blue">📧</div>
+          <h4>6 Automated Email Templates</h4>
+          <p>Professional, branded email notifications for every critical moment in the member lifecycle. Powered by Resend.</p>
+          <ul class="feature-bullets">
+            <li>Welcome Email with referral code</li>
+            <li>Commission Earned notification</li>
+            <li>New Referral alert to upline</li>
+            <li>Order Confirmation with product details</li>
+            <li>Withdrawal Approved notification</li>
+            <li>Withdrawal Rejected with reason</li>
+          </ul>
+        </div>
+
+        <!-- Feature 7 -->
+        <div class="feature-card">
+          <div class="feature-icon red">🛡️</div>
+          <h4>Zero-Trust Security Architecture</h4>
+          <p>Enterprise-grade data isolation ensuring no member can ever access another member's earnings, network, or personal data.</p>
+          <ul class="feature-bullets">
+            <li>Row-Level Security (RLS) on every table</li>
+            <li>Middleware auth guards on all routes</li>
+            <li>Suspended user auto-redirect system</li>
+            <li>Admin-only route protection</li>
+            <li>HMAC verification on all payment webhooks</li>
+          </ul>
+        </div>
+
+        <!-- Feature 8 -->
+        <div class="feature-card">
+          <div class="feature-icon gold">🛍️</div>
+          <h4>Full Product Management Suite</h4>
+          <p>Admin-facing tools for creating, editing, and managing the product catalog that powers the entire commission engine.</p>
+          <ul class="feature-bullets">
+            <li>Rich product creation with image uploads</li>
+            <li>Native PKR pricing with USD conversion</li>
+            <li>Stock management (unlimited or tracked)</li>
+            <li>Product activation/deactivation controls</li>
+            <li>Physical product shipping support</li>
+          </ul>
+        </div>
+
+        <!-- Feature 9 -->
+        <div class="feature-card">
+          <div class="feature-icon blue">📦</div>
+          <h4>Order Lifecycle Management</h4>
+          <p>Complete visibility into every transaction from checkout initiation to fulfillment and delivery.</p>
+          <ul class="feature-bullets">
+            <li>Real-time order status tracking</li>
+            <li>Tracking number assignment by admin</li>
+            <li>Auto-stock deduction on payment</li>
+            <li>Member-facing order history page</li>
+            <li>Commission trail visible per order</li>
+          </ul>
+        </div>
+
+        <!-- Feature 10 -->
+        <div class="feature-card">
+          <div class="feature-icon green">🏛️</div>
+          <h4>Admin Command Center</h4>
+          <p>A comprehensive back-office for platform operators with full governance tools and financial oversight.</p>
+          <ul class="feature-bullets">
+            <li>Global member search and management</li>
+            <li>Suspend, reactivate, or promote members</li>
+            <li>Withdrawal approval/rejection queue</li>
+            <li>Revenue and commission analytics dashboard</li>
+            <li>CSV export for all platform data</li>
+          </ul>
+        </div>
+
+        <!-- Feature 11 -->
+        <div class="feature-card">
+          <div class="feature-icon gold">🔗</div>
+          <h4>Referral System & Social Sharing</h4>
+          <p>One-click referral infrastructure designed to make network growth effortless for every member.</p>
+          <ul class="feature-bullets">
+            <li>Auto-generated unique 8-char referral codes</li>
+            <li>One-click copy-to-clipboard functionality</li>
+            <li>WhatsApp, Facebook, Twitter share buttons</li>
+            <li>Referral validation during signup</li>
+            <li>Permanent referrer-to-referee linking</li>
+          </ul>
+        </div>
+
+        <!-- Feature 12 -->
+        <div class="feature-card">
+          <div class="feature-icon blue">📱</div>
+          <h4>PWA & Responsive Design</h4>
+          <p>A pixel-perfect experience across every device, with installability for a native app feel without app store overhead.</p>
+          <ul class="feature-bullets">
+            <li>PWA install banner for mobile devices</li>
+            <li>Full responsive design (mobile to 4K)</li>
+            <li>Framer Motion page transitions</li>
+            <li>Glassmorphism UI components throughout</li>
+            <li>Dark-mode-first premium aesthetic</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ INFRASTRUCTURE ═══════════════ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-eyebrow">Go-Live Requirements</div>
+      <h2 class="section-title">Infrastructure & Setup Costs</h2>
+      <p class="section-desc">
+        Everything required to take NexChain from development to a fully operational, production-grade platform.
+      </p>
+
+      <table class="infra-table">
+        <thead>
+          <tr>
+            <th>Service</th>
+            <th>Details</th>
+            <th>Status</th>
+            <th>Cost</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <span class="infra-icon">🌐</span>
+              <span class="infra-name">Domain Name</span><br/>
+              <span class="infra-provider">Namecheap / GoDaddy</span>
+            </td>
+            <td><code>nexchain.com</code> or <code>nexchainpk.com</code> — must be purchased before launch for brand identity and SSL.</td>
+            <td><span class="infra-status" style="color: var(--gold);">⏳ Pending</span></td>
+            <td><span class="infra-cost">~Rs. 2,000/yr</span></td>
+          </tr>
+          <tr>
+            <td>
+              <span class="infra-icon">▲</span>
+              <span class="infra-name">Vercel Hosting</span><br/>
+              <span class="infra-provider">vercel.com</span>
+            </td>
+            <td>Global CDN with automatic GitHub deployments. Free tier sufficient for launch. Upgrade to Pro (Rs. 6,000/mo) when traffic scales.</td>
+            <td><span class="infra-status live">Ready</span></td>
+            <td><span class="infra-cost">Free to start</span></td>
+          </tr>
+          <tr>
+            <td>
+              <span class="infra-icon">💳</span>
+              <span class="infra-name">Paymob Pakistan</span><br/>
+              <span class="infra-provider">pakistan.paymob.com</span>
+            </td>
+            <td>Client must register a merchant account. Acquire: API Key, Integration ID, Iframe ID, HMAC Secret.</td>
+            <td><span class="infra-status" style="color: var(--gold);">⏳ Client Setup</span></td>
+            <td><span class="infra-cost">% per transaction</span></td>
+          </tr>
+          <tr>
+            <td>
+              <span class="infra-icon">🗄️</span>
+              <span class="infra-name">Supabase Database</span><br/>
+              <span class="infra-provider">supabase.com</span>
+            </td>
+            <td>Postgres DB with auth, RLS, and 18 production migrations. Free tier (500MB). Upgrade to Pro (Rs. 8,000/mo) when needed.</td>
+            <td><span class="infra-status live">Running</span></td>
+            <td><span class="infra-cost">Free (already live)</span></td>
+          </tr>
+          <tr>
+            <td>
+              <span class="infra-icon">📧</span>
+              <span class="infra-name">Resend Email</span><br/>
+              <span class="infra-provider">resend.com</span>
+            </td>
+            <td>Professional SMTP for transactional emails. Free up to 3,000 emails/month. Domain verification required for production.</td>
+            <td><span class="infra-status live">Ready</span></td>
+            <td><span class="infra-cost">Free to start</span></td>
+          </tr>
+          <tr>
+            <td>
+              <span class="infra-icon">📦</span>
+              <span class="infra-name">GitHub Repository</span><br/>
+              <span class="infra-provider">github.com</span>
+            </td>
+            <td>Private repo with version control. Vercel auto-deploys on every push to <code>main</code>.</td>
+            <td><span class="infra-status live">Active</span></td>
+            <td><span class="infra-cost">Already set up</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ═══════════════ ROADMAP ═══════════════ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-eyebrow">Future Vision</div>
+      <h2 class="section-title">V2 Growth Roadmap</h2>
+      <p class="section-desc">
+        Strategic enhancements recommended for scaling NexChain into a market-dominant platform.
+      </p>
+
+      <div class="roadmap-grid">
+        <div class="roadmap-card">
+          <div class="roadmap-label v2">V2</div>
+          <h4>🏆 Leaderboard Gamification</h4>
+          <p>Real-time rankings of top earners and fastest-growing networks to drive healthy competition and viral growth.</p>
+        </div>
+        <div class="roadmap-card">
+          <div class="roadmap-label v2">V2</div>
+          <h4>🤖 AI Growth Insights</h4>
+          <p>Predictive analytics identifying underperforming network levels and suggesting targeted growth strategies to members.</p>
+        </div>
+        <div class="roadmap-card">
+          <div class="roadmap-label v2">V2</div>
+          <h4>📈 Advanced Analytics & Reports</h4>
+          <p>Downloadable CSV/PDF earnings reports with tax summaries, monthly breakdowns, and performance metrics.</p>
+        </div>
+        <div class="roadmap-card">
+          <div class="roadmap-label v2">V2</div>
+          <h4>🎧 In-App Help Desk</h4>
+          <p>Integrated support ticketing system for seamless Admin-to-Member communication and withdrawal query resolution.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <div class="footer">
+    <div class="footer-logo font-display text-gold">NexChain</div>
+    <p>Enterprise Platform Blueprint — Confidential Document</p>
+    <p style="margin-top: 8px;">Generated March 2026</p>
+  </div>
+
+  <!-- ═══════════════ DOWNLOAD BAR ═══════════════ -->
+  <div class="download-bar" id="downloadBar">
+    <p>Save this blueprint for your records →</p>
+    <button class="btn-download" onclick="downloadAsPDF()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Download as PDF
+    </button>
+  </div>
+
+  <script>
+    function downloadAsPDF() {
+      const bar = document.getElementById('downloadBar');
+      bar.style.display = 'none';
+      window.print();
+      setTimeout(() => { bar.style.display = 'flex'; }, 1000);
+    }
+  </script>
+
+</body>
+</html>
